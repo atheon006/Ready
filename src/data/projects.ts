@@ -10,6 +10,9 @@ import atlasLogo from '@assets/projects/logos/atlas.svg';
 import parentCover from '@assets/projects/parentecole-cover.webp';
 import parentDesktop from '@assets/projects/parentecole-desktop.webp';
 import parentMobile from '@assets/projects/parentecole-mobile.webp';
+import parentDashboard from '@assets/projects/parentecole-dashboard.webp';
+import parentStudent from '@assets/projects/parentecole-student.webp';
+import parentMobileGrades from '@assets/projects/parentecole-mobile-grades.webp';
 import parentLogo from '@assets/projects/logos/parentecole.svg';
 import eduCover from '@assets/projects/edutrack-cover.webp';
 import eduDesktop from '@assets/projects/edutrack-desktop.webp';
@@ -161,10 +164,13 @@ export const projects: Project[] = [
     ],
     source: 'https://github.com/atheon006/ecoleparent',
     cover: parentCover,
-    coverAlt: bi('Site de l’école et app des parents ParentEcole', 'ParentEcole school site and parent app'),
+    coverAlt: bi('Vue d’ensemble de l’espace école et accueil de l’app des parents', 'School workspace overview and parent app home'),
     shots: [
-      { image: parentDesktop, kind: 'desktop', alt: bi('Connexion à l’espace école', 'School site sign-in') },
-      { image: parentMobile, kind: 'mobile', alt: bi('Accueil de l’app des parents', 'Parent app welcome screen') },
+      { image: parentDashboard, kind: 'desktop', alt: bi('Vue d’ensemble de la direction dans l’espace école', 'Management overview in the school workspace') },
+      { image: parentStudent, kind: 'desktop', alt: bi('Fiche d’un élève : ses présences sur l’année', 'Student file: attendance over the school year') },
+      { image: parentDesktop, kind: 'desktop', alt: bi('Page d’accueil de ParentEcole', 'ParentEcole landing page') },
+      { image: parentMobile, kind: 'mobile', alt: bi('Accueil de l’app des parents', 'Parent app home') },
+      { image: parentMobileGrades, kind: 'mobile', alt: bi('Notes par branche dans l’app des parents', 'Grades by subject in the parent app') },
     ],
   },
   {
