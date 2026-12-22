@@ -155,7 +155,7 @@ const mobileShots = p.shots.filter((s) => s.kind === 'mobile');
             {mobileShots.length > 0 && (
               <div class="flex justify-center gap-6 lg:flex-col lg:justify-start">
                 {mobileShots.map((s) => (
-                  <figure class="w-full max-w-[300px] overflow-hidden rounded-[36px] border-[6px] border-[#1a1a1e] bg-elev shadow-2xl ring-1 ring-line" data-reveal>
+                  <figure class="w-full max-w-[300px] overflow-hidden rounded-[36px] border-[6px] border-[#0f1013] bg-elev shadow-2xl ring-1 ring-line" data-reveal>
                     <Image src={s.image} alt={s.alt.fr} data-alt-en={s.alt.en} widths={[300, 600]} sizes="300px" class="h-auto w-full" />
                   </figure>
                 ))}
