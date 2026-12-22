@@ -8,15 +8,13 @@ interface Props {
   label: Bi;
   /** Proportions de l'animation, par exemple « 942 / 704 ». */
   ratio: string;
-  /** Couleur de la carte derrière l'illustration. */
-  surface?: string;
   class?: string;
 }
 
-const { name, label, ratio, surface = '#f4f1eb', class: className } = Astro.props;
+const { name, label, ratio, class: className } = Astro.props;
 ---
 
-<figure class:list={['lofi-card', className]} style={`--lofi-surface: ${surface}`} data-lofi={name}>
+<figure class:list={['lofi-card', className]} data-lofi={name}>
   <div class="lofi-stage" style={`aspect-ratio: ${ratio}`}>
     <img class="lofi-poster" src={`/animations/posters/${name}.webp`} alt={label.fr} data-alt-en={label.en} loading="lazy" decoding="async" />
     <div class="lofi-player" data-lofi-player aria-hidden="true"></div>
