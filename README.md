@@ -1,4 +1,4 @@
-# Ready Kalonda (Athéon) — Portfolio
+# Ready Kalonda (Atheon) — Portfolio
 
 Développeur web, mobile et systèmes à Goma (RD Congo). Ce dépôt contient le code de mon portfolio.
 

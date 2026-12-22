@@ -4,7 +4,7 @@
   "version": "3.0.0",
   "homepage": "https://readykalonda.vercel.app",
   "author": {
-    "name": "Ready Kalonda (Athéon)",
+    "name": "Ready Kalonda (Atheon)",
     "email": "readykalonda38@gmail.com",
     "url": "https://readykalonda.vercel.app"
   },
@@ -28,5 +28,5 @@
   "overrides": {
     "vite": "^6.0.0"
   },
-  "description": "Portfolio de Ready Kalonda (Athéon), développeur web, mobile et systèmes à Goma (RDC)."
+  "description": "Portfolio de Ready Kalonda (Atheon), développeur web, mobile et systèmes à Goma (RDC)."
 }
