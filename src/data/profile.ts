@@ -36,7 +36,7 @@ export const profile = {
   ),
   stats: [
     { value: '4', label: bi('produits en ligne', 'products live') },
-    { value: 'Web + Android', label: bi('du navigateur au téléphone', 'from browser to phone') },
+    { value: 'Web · Android · Windows', label: bi('du navigateur au téléphone et au PC', 'from browser to phone and PC') },
     { value: 'FR · EN', label: bi('je travaille dans les deux langues', 'I work in both languages') },
   ],
   about: [
