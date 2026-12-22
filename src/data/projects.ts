@@ -24,6 +24,7 @@ import v1Mobile from '@assets/projects/portfolio-v1-mobile.webp';
 import arenaCover from '@assets/projects/arena-cover.webp';
 import xeraCover from '@assets/projects/xera-cover.webp';
 import xeraDesktop from '@assets/projects/xera-desktop.webp';
+import xeraMobile from '@assets/projects/xera-mobile.webp';
 import objetsCover from '@assets/projects/objets-perdus-cover.webp';
 import objetsDesktop from '@assets/projects/objets-perdus-desktop.webp';
 import objetsMobile from '@assets/projects/objets-perdus-mobile.webp';
@@ -217,8 +218,11 @@ export const projects: Project[] = [
     links: [{ label: bi('Voir le site', 'Visit site'), url: 'https://xera1.xyz' }],
     source: 'https://github.com/GIBRILmadak/XERA1',
     cover: xeraCover,
-    coverAlt: bi('Accueil de XERA1 sur ordinateur', 'XERA1 home page on desktop'),
-    shots: [{ image: xeraDesktop, kind: 'desktop', alt: bi('Accueil de XERA1', 'XERA1 home page') }],
+    coverAlt: bi('Accueil de XERA1 sur ordinateur et sur téléphone', 'XERA1 home page on desktop and phone'),
+    shots: [
+      { image: xeraDesktop, kind: 'desktop', alt: bi('Accueil de XERA1', 'XERA1 home page') },
+      { image: xeraMobile, kind: 'mobile', alt: bi('Accueil de XERA1 sur téléphone', 'XERA1 home page on a phone') },
+    ],
   },
   {
     slug: 'edutrack',
