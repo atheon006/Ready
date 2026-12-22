@@ -4,6 +4,7 @@ export interface LottieAnimation {
   play(): void;
   pause(): void;
   destroy(): void;
+  playSegments(segment: [number, number], forceFlag?: boolean): void;
   addEventListener(event: 'DOMLoaded' | 'data_failed', callback: () => void): void;
 }
 
