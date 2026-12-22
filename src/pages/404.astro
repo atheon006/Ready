@@ -1,18 +1,28 @@
 ---
 import Arrow from '@components/Arrow.astro';
+import LofiAnimation from '@components/LofiAnimation.astro';
 import T from '@components/T.astro';
 import { bi, ui } from '@/data/i18n';
 import Base from '@layouts/Base.astro';
 ---
 
 <Base title={bi('Page introuvable — Ready Kalonda', 'Page not found — Ready Kalonda')} home={false}>
-  <section class="container-page flex min-h-[70vh] flex-col justify-center pt-24">
-    <p class="font-mono text-sm text-accent-ink">404</p>
-    <h1 class="mt-4 text-5xl font-semibold tracking-tight md:text-6xl"><T t={ui.notFound.title} /></h1>
-    <p class="mt-4 text-lg text-muted"><T t={ui.notFound.text} /></p>
-    <a href="/" class="mt-10 inline-flex w-fit items-center gap-2 rounded-full bg-fg px-5 py-2.5 text-sm font-medium text-bg">
-      <Arrow dir="left" />
-      <T t={ui.notFound.home} />
-    </a>
+  <section class="container-page grid min-h-[70vh] items-center gap-12 pt-24 pb-16 lg:grid-cols-12">
+    <div class="lg:col-span-6">
+      <p class="font-mono text-sm text-accent-ink">404</p>
+      <h1 class="mt-4 text-5xl font-semibold tracking-tight md:text-6xl"><T t={ui.notFound.title} /></h1>
+      <p class="mt-4 text-lg text-muted"><T t={ui.notFound.text} /></p>
+      <a href="/" class="mt-10 inline-flex w-fit items-center gap-2 rounded-full bg-fg px-5 py-2.5 text-sm font-medium text-bg">
+        <Arrow dir="left" />
+        <T t={ui.notFound.home} />
+      </a>
+    </div>
+    <LofiAnimation
+      name="pause"
+      ratio="16 / 9"
+      loopFrom={110}
+      label={bi('Illustration animée : un homme fait une pause café, les pieds sur son bureau', 'Animated illustration: a man takes a coffee break with his feet up on his desk')}
+      class="w-full max-w-[34rem] justify-self-center lg:col-span-6"
+    />
   </section>
 </Base>

@@ -8,13 +8,15 @@ interface Props {
   label: Bi;
   /** Proportions de l'animation, par exemple « 942 / 704 ». */
   ratio: string;
+  /** Image à partir de laquelle boucler, pour ne jouer une intro qu'une fois… ou jamais. */
+  loopFrom?: number;
   class?: string;
 }
 
-const { name, label, ratio, class: className } = Astro.props;
+const { name, label, ratio, loopFrom, class: className } = Astro.props;
 ---
 
-<figure class:list={['lofi-card', className]} data-lofi={name}>
+<figure class:list={['lofi-card', className]} data-lofi={name} data-loop-from={loopFrom}>
   <div class="lofi-stage" style={`aspect-ratio: ${ratio}`}>
     <img class="lofi-poster" src={`/animations/posters/${name}.webp`} alt={label.fr} data-alt-en={label.en} loading="lazy" decoding="async" />
     <div class="lofi-player" data-lofi-player aria-hidden="true"></div>
@@ -56,9 +58,13 @@ const { name, label, ratio, class: className } = Astro.props;
         rendererSettings: { preserveAspectRatio: 'xMidYMid meet', progressiveLoad: true },
       });
       players.set(card, anim);
+      const loopFrom = Number(card.dataset.loopFrom);
       const ready = () => {
         card.dataset.lofiState = 'ready';
+        // Animation avec une intro : on ne boucle que sur la partie « posée ».
+        if (loopFrom > 0) anim.playSegments([loopFrom, (data as { op: number }).op], true);
         if (shouldPlay(card)) anim.play();
+        else anim.pause();
       };
       if (anim.isLoaded) ready();
       else anim.addEventListener('DOMLoaded', ready);
