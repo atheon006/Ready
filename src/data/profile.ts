@@ -70,6 +70,13 @@ export const profile = {
       title: bi('Sécurité', 'Security'),
       text: bi('Règles d’accès vérifiées côté serveur et testées, double authentification, déploiements automatisés.', 'Server-side access rules backed by tests, two-factor authentication, automated deployments.'),
     },
+    {
+      title: bi('Développement avec l’IA', 'AI-assisted development'),
+      text: bi(
+        'Je travaille au quotidien avec des assistants IA comme Claude Code, Codex et GitHub Copilot : je livre plus vite, en gardant la main sur la relecture, les tests et la sécurité.',
+        'I work every day with AI assistants such as Claude Code, Codex and GitHub Copilot: I ship faster while staying in charge of reviews, tests and security.',
+      ),
+    },
   ],
   links: [
     { label: 'GitHub', url: 'https://github.com/atheon006', icon: githubIcon },

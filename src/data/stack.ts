@@ -27,6 +27,9 @@ import vercel from '@assets/stack/vercel.svg?raw';
 import linux from '@assets/stack/linux.svg?raw';
 import gemini from '@assets/stack/googlegemini.svg?raw';
 import angular from '@assets/stack/angular.svg?raw';
+import claude from '@assets/stack/claude.svg?raw';
+import openai from '@assets/stack/openai.svg?raw';
+import copilot from '@assets/stack/githubcopilot.svg?raw';
 import { bi } from './i18n';
 
 export interface Tech {
@@ -63,6 +66,9 @@ export const tech = {
   Vercel: { name: 'Vercel', icon: vercel },
   Linux: { name: 'Linux', icon: linux },
   Gemini: { name: 'Gemini API', icon: gemini },
+  Claude: { name: 'Claude Code', icon: claude },
+  Codex: { name: 'Codex', icon: openai },
+  Copilot: { name: 'GitHub Copilot', icon: copilot },
   GSAP: { name: 'GSAP', icon: '' },
 } satisfies Record<string, Tech>;
 
@@ -75,5 +81,5 @@ export const stackGroups = [
     items: [tech.Node, tech.NestJS, tech.Firebase, tech.Supabase, tech.PostgreSQL, tech.GraphQL, tech.MongoDB, tech.MySQL],
   },
   { title: bi('Outils & mise en ligne', 'Tooling & deployment'), items: [tech.Git, tech.GitHubActions, tech.Docker, tech.Vercel, tech.Linux] },
-  { title: bi('IA', 'AI'), items: [tech.Gemini] },
+  { title: bi('IA au quotidien', 'AI, every day'), items: [tech.Claude, tech.Codex, tech.Copilot, tech.Gemini] },
 ];
