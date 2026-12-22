@@ -11,8 +11,10 @@ interface Props {
   description?: Bi;
   home?: boolean;
   image?: string;
+  /** Page à ne pas faire apparaître dans les moteurs de recherche (page 404, par exemple). */
+  noindex?: boolean;
 }
-const { title = site.title, description = site.description, home = true, image = '/og.png' } = Astro.props;
+const { title = site.title, description = site.description, home = true, image = '/og.png', noindex = false } = Astro.props;
 const canonical = new URL(Astro.url.pathname, site.url).toString();
 const ogImage = new URL(image, site.url).toString();
 
@@ -69,6 +71,7 @@ const structured = home
       title={title.fr}
       description={description.fr}
       canonical={canonical}
+      noindex={noindex}
       openGraph={{
         basic: { title: title.fr, type: 'website', image: ogImage, url: canonical },
         optional: { description: description.fr, locale: 'fr_FR', localeAlternate: ['en_US'], siteName: `${profile.name} (${profile.alias})` },
