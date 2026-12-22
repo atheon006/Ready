@@ -170,4 +170,37 @@ html[data-lang='en'] [data-i18n='fr'] {
       transform: translateY(-4px);
     }
   }
+
+  /* Cartes : un liseré et une lueur discrète suivent la souris (souris uniquement).
+     La position vient de --mx / --my, mises à jour par le script de Base.astro. */
+  @media (hover: hover) and (pointer: fine) {
+    .spot {
+      position: relative;
+    }
+    .spot::before,
+    .spot::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      border-radius: inherit;
+      opacity: 0;
+      transition: opacity 0.35s ease;
+      pointer-events: none;
+    }
+    .spot::before {
+      padding: 1px;
+      background: radial-gradient(30rem circle at var(--mx, 50%) var(--my, 50%), rgb(255 176 127 / 0.75), transparent 55%);
+      mask:
+        linear-gradient(#000 0 0) content-box exclude,
+        linear-gradient(#000 0 0);
+    }
+    .spot::after {
+      background: radial-gradient(22rem circle at var(--mx, 50%) var(--my, 50%), rgb(255 255 255 / 0.07), transparent 60%);
+    }
+    .spot:hover::before,
+    .spot:hover::after {
+      opacity: 1;
+    }
+  }
 }
