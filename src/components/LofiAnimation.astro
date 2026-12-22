@@ -1,0 +1,102 @@
+---
+import type { Bi } from '@/data/i18n';
+
+interface Props {
+  /** Nom du fichier : /animations/<name>.json et /animations/posters/<name>.webp */
+  name: string;
+  /** Ce que montre l'animation, lu par les lecteurs d'écran. */
+  label: Bi;
+  /** Proportions de l'animation, par exemple « 942 / 704 ». */
+  ratio: string;
+  /** Couleur de la carte derrière l'illustration. */
+  surface?: string;
+  class?: string;
+}
+
+const { name, label, ratio, surface = '#f4f1eb', class: className } = Astro.props;
+---
+
+<figure class:list={['lofi-card', className]} style={`--lofi-surface: ${surface}`} data-lofi={name}>
+  <div class="lofi-stage" style={`aspect-ratio: ${ratio}`}>
+    <img class="lofi-poster" src={`/animations/posters/${name}.webp`} alt={label.fr} data-alt-en={label.en} loading="lazy" decoding="async" />
+    <div class="lofi-player" data-lofi-player aria-hidden="true"></div>
+  </div>
+</figure>
+
+<script>
+  import type { LottieAnimation } from '../vendor/lottie-light.js';
+
+  // Petites animations lofi : chargées seulement quand elles approchent de l'écran,
+  // en pause dès qu'on ne les voit plus, et jamais lancées si l'utilisateur réduit
+  // les animations (l'affiche fixe reste alors à l'écran).
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const players = new Map<HTMLElement, LottieAnimation>();
+  let lib: Promise<typeof import('../vendor/lottie-light.js').default> | undefined;
+
+  const shouldPlay = (card: HTMLElement) => !reduce.matches && !document.hidden && card.dataset.inView === 'true';
+
+  async function load(card: HTMLElement) {
+    if (card.dataset.lofiState) return;
+    card.dataset.lofiState = 'loading';
+    try {
+      lib ??= import('../vendor/lottie-light.js').then((m) => m.default);
+      const [lottie, data] = await Promise.all([
+        lib,
+        fetch(`/animations/${card.dataset.lofi}.json`).then((r) => {
+          if (!r.ok) throw new Error(`HTTP ${r.status}`);
+          return r.json();
+        }),
+      ]);
+      const container = card.querySelector('[data-lofi-player]');
+      if (!container) return;
+      const anim = lottie.loadAnimation({
+        container,
+        renderer: 'svg',
+        loop: true,
+        autoplay: false,
+        animationData: data,
+        rendererSettings: { preserveAspectRatio: 'xMidYMid meet', progressiveLoad: true },
+      });
+      players.set(card, anim);
+      const ready = () => {
+        card.dataset.lofiState = 'ready';
+        if (shouldPlay(card)) anim.play();
+      };
+      if (anim.isLoaded) ready();
+      else anim.addEventListener('DOMLoaded', ready);
+    } catch {
+      // Réseau coupé ou fichier absent : l'affiche fixe reste visible.
+      card.dataset.lofiState = 'failed';
+    }
+  }
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        const card = entry.target as HTMLElement;
+        card.dataset.inView = String(entry.isIntersecting);
+        const anim = players.get(card);
+        if (!anim) {
+          if (entry.isIntersecting && !reduce.matches) void load(card);
+        } else if (shouldPlay(card)) anim.play();
+        else anim.pause();
+      }
+    },
+    { rootMargin: '160px 0px' },
+  );
+
+  document.querySelectorAll<HTMLElement>('[data-lofi]').forEach((card) => observer.observe(card));
+
+  const sync = () =>
+    players.forEach((anim, card) => {
+      if (shouldPlay(card)) anim.play();
+      else anim.pause();
+    });
+  document.addEventListener('visibilitychange', sync);
+  reduce.addEventListener('change', () => {
+    document.querySelectorAll<HTMLElement>('[data-lofi]').forEach((card) => {
+      if (!reduce.matches && card.dataset.inView === 'true') void load(card);
+    });
+    sync();
+  });
+</script>
