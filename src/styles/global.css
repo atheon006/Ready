@@ -3,14 +3,15 @@
 @import '@fontsource-variable/geist-mono';
 
 @theme {
-  --color-bg: #09090b;
-  --color-elev: #0f0f12;
-  --color-card: #131316;
-  --color-line: rgb(255 255 255 / 0.08);
-  --color-line-strong: rgb(255 255 255 / 0.16);
-  --color-fg: #ededef;
-  --color-muted: #a1a1aa;
-  --color-dim: #8a8a93;
+  /* Anthracite doux : sombre, mais loin du noir. */
+  --color-bg: #1b1c20;
+  --color-elev: #212227;
+  --color-card: #26272d;
+  --color-line: rgb(255 255 255 / 0.09);
+  --color-line-strong: rgb(255 255 255 / 0.18);
+  --color-fg: #f1f1f3;
+  --color-muted: #aeaeb7;
+  --color-dim: #9898a2;
   --color-accent: #ff7a30;
   --color-accent-ink: #ffb07f;
   --color-ok: #4ade80;
@@ -34,7 +35,8 @@
   body {
     min-height: 100dvh;
     background:
-      radial-gradient(60rem 36rem at 85% -10%, rgb(255 122 48 / 0.10), transparent 60%),
+      radial-gradient(60rem 36rem at 85% -10%, rgb(255 122 48 / 0.12), transparent 60%),
+      radial-gradient(48rem 32rem at -10% 40%, rgb(255 255 255 / 0.025), transparent 70%),
       var(--color-bg);
   }
   ::selection {
