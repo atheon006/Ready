@@ -30,7 +30,11 @@ const nav = [
         {
           nav.map((item) => (
             <li>
-              <a href={item.href} class="block rounded-full px-4 py-1.5 text-sm text-muted transition-colors hover:bg-white/[0.06] hover:text-fg">
+              <a
+                href={item.href}
+                data-nav-link
+                class="block rounded-full px-4 py-1.5 text-sm text-muted transition-colors duration-300 hover:bg-white/[0.06] hover:text-fg aria-[current=location]:bg-white/[0.08] aria-[current=location]:text-fg"
+              >
                 <T t={item.label} />
               </a>
             </li>
@@ -70,3 +74,35 @@ const nav = [
     </div>
   </div>
 </header>
+
+<script>
+  // Navigation : le lien de la section en cours de lecture reste allumé (accueil seulement).
+  const links = [...document.querySelectorAll<HTMLAnchorElement>('[data-nav-link]')];
+  const pairs = links
+    .map((a) => ({ a, section: document.getElementById(a.hash.slice(1)) }))
+    .filter((p): p is { a: HTMLAnchorElement; section: HTMLElement } => p.section !== null);
+
+  if (pairs.length) {
+    let queued = false;
+    const update = () => {
+      queued = false;
+      const line = window.innerHeight * 0.4;
+      const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+      let current = atBottom ? pairs[pairs.length - 1] : undefined;
+      if (!current) for (const p of pairs) if (p.section.getBoundingClientRect().top <= line) current = p;
+      for (const p of pairs) {
+        if (p === current) p.a.setAttribute('aria-current', 'location');
+        else p.a.removeAttribute('aria-current');
+      }
+    };
+    const queue = () => {
+      if (!queued) {
+        queued = true;
+        requestAnimationFrame(update);
+      }
+    };
+    update();
+    window.addEventListener('scroll', queue, { passive: true });
+    window.addEventListener('resize', queue, { passive: true });
+  }
+</script>
