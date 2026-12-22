@@ -124,12 +124,12 @@ export const projects: Project[] = [
     status: 'live',
     accent: '#2f8f62',
     logo: parentLogo,
-    type: bi('Suivi scolaire · Android, web & administration', 'School tracking · Android, web & admin'),
+    type: bi('Suivi scolaire · Android, web & Windows', 'School tracking · Android, web & Windows'),
     role: bi('CTO · architecture et développement', 'CTO · architecture and development'),
     tagline: bi('Le lien entre l’école et les parents, en temps réel.', 'The link between school and parents, in real time.'),
     summary: bi(
-      'Une app Android et web pour les parents (présences, frais et dates de renvoi, devoirs, conduite) et un site pour l’école (appel, caisse, communiqués), sur une base Firebase sécurisée côté serveur.',
-      'An Android and web app for parents (attendance, fees and payment deadlines, homework, conduct) and a site for the school (roll call, cash desk, announcements), on a Firebase back end secured server-side.',
+      'Une app Android et web pour les parents (présences, frais et dates de renvoi, notes et bulletins, devoirs, conduite) et un espace école sur le web et sous Windows (appel, notes, caisse, communiqués), qui fonctionne hors connexion, sur une base Firebase sécurisée côté serveur.',
+      'An Android and web app for parents (attendance, fees and payment deadlines, grades and report cards, homework, conduct) and a school workspace on the web and on Windows (roll call, grades, cash desk, announcements) that works offline, on a Firebase back end secured server-side.',
     ),
     description: [
       bi(
@@ -139,6 +139,14 @@ export const projects: Project[] = [
       bi(
         'L’école gère tout depuis un site adapté à chaque rôle : direction, surveillants (appel express où l’on ne coche que les absents), professeurs, caisse (reçus imprimables, liste de recouvrement). Le personnel se connecte avec un code de vérification en deux étapes.',
         'The school runs everything from a site tailored to each role: management, supervisors (fast roll call where only absentees are ticked), teachers and the cash desk (printable receipts, collection list). Staff sign in with two-step verification.',
+      ),
+      bi(
+        'Chaque rôle ouvre sur sa propre vue d’ensemble, et chaque élève a une fiche complète : présences sur toute l’année, notes par période, paiements avec encaissement direct, conduite et demandes des parents. Les bulletins suivent le modèle officiel de la RD Congo et s’affichent en entier, côté école comme côté parents.',
+        'Each role opens on its own overview, and every student has a complete file: attendance across the year, grades by term, payments with direct collection, conduct and parent requests. Report cards follow the official DR Congo template and are shown in full, for the school and for parents.',
+      ),
+      bi(
+        'Pour la direction, l’espace école existe aussi en application Windows construite avec Tauri. Elle fonctionne sans réseau : chaque saisie est gardée sur l’ordinateur, l’écran indique qu’elle partira au retour de la connexion, et l’envoi se fait tout seul. Elle arrive bientôt sur le Microsoft Store.',
+        'For management, the school workspace also ships as a Windows app built with Tauri. It works without a network: every entry is kept on the computer, the screen says it will be sent once the connection is back, and syncing happens on its own. It is coming soon to the Microsoft Store.',
       ),
       bi(
         'Les droits d’accès sont vérifiés par le serveur grâce à des règles Firestore couvertes par des tests automatiques ; l’APK Android est signé et construit par GitHub Actions.',
@@ -155,6 +163,8 @@ export const projects: Project[] = [
       bi('Liaison parent-enfant vérifiée (code + téléphone)', 'Verified parent–child link (code + phone)'),
       bi('Règles de sécurité testées et double authentification du personnel', 'Tested security rules and staff two-factor authentication'),
       bi('Notifications push gratuites (Cloudflare Workers et Firebase Cloud Messaging)', 'Free push notifications (Cloudflare Workers and Firebase Cloud Messaging)'),
+      bi('Bulletins au modèle officiel de la RD Congo', 'Report cards on the official DR Congo template'),
+      bi('App Windows utilisable hors connexion, synchronisée au retour du réseau', 'Windows app that works offline and syncs when the network is back'),
       bi('Lisible hors connexion, connexion Google native sur Android', 'Readable offline, native Google sign-in on Android'),
     ],
     stack: [tech.React, tech.TypeScript, tech.Tailwind, tech.Capacitor, tech.Firebase, tech.GitHubActions],
@@ -162,7 +172,7 @@ export const projects: Project[] = [
       { label: bi('Espace parent', 'Parent app'), url: 'https://parentecole.web.app' },
       { label: bi('Espace école', 'School site'), url: 'https://parentecole-app.web.app' },
     ],
-    source: 'https://github.com/atheon006/ecoleparent',
+    source: null,
     cover: parentCover,
     coverAlt: bi('Vue d’ensemble de l’espace école et accueil de l’app des parents', 'School workspace overview and parent app home'),
     shots: [
