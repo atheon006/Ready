@@ -9,8 +9,8 @@ import { bi } from './i18n';
 export const site = {
   url: 'https://readykalonda.vercel.app',
   title: bi(
-    'Ready Kalonda (Athéon) — Développeur web, mobile & systèmes',
-    'Ready Kalonda (Athéon) — Web, mobile & systems developer',
+    'Ready Kalonda (Atheon) — Développeur web, mobile & systèmes',
+    'Ready Kalonda (Atheon) — Web, mobile & systems developer',
   ),
   description: bi(
     'Développeur à Goma (RDC). Je conçois et mets en ligne des applications web et mobiles complètes : marketplace ATLAS, ParentEcole, EduTrack.',
@@ -20,7 +20,7 @@ export const site = {
 
 export const profile = {
   name: 'Ready Kalonda',
-  alias: 'Athéon',
+  alias: 'Atheon',
   email: 'readykalonda38@gmail.com',
   portrait,
   role: bi('Développeur web, mobile & systèmes', 'Web, mobile & systems developer'),
@@ -41,8 +41,8 @@ export const profile = {
   ],
   about: [
     bi(
-      'Je m’appelle Ready Kalonda, aussi connu en ligne sous le nom d’Athéon. Je suis développeur à Goma, en République démocratique du Congo.',
-      'I’m Ready Kalonda, also known online as Athéon, a developer based in Goma, Democratic Republic of the Congo.',
+      'Je m’appelle Ready Kalonda, aussi connu en ligne sous le nom d’Atheon. Je suis développeur à Goma, en République démocratique du Congo.',
+      'I’m Ready Kalonda, also known online as Atheon, a developer based in Goma, Democratic Republic of the Congo.',
     ),
     bi(
       'Ce qui me motive : partir d’un besoin réel — une marketplace pour les boutiques de ma ville, le lien entre une école et les parents — et le transformer en produit complet, utilisable sur un téléphone d’entrée de gamme comme sur un ordinateur.',
