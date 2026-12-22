@@ -7,6 +7,7 @@ Les petites animations lofi viennent de LottieFiles, publiées gratuitement sous
 | Animation | Artiste | Fichier | Source |
 | --- | --- | --- | --- |
 | Young programmers working with computer | Abdul Latif | `public/animations/developpeur.json` | [LottieFiles](https://lottiefiles.com/free-animation/young-programmers-working-with-computer-b46FFl7pVr) |
+| Young person listening to some music | Pao Ferrante | `public/animations/musique.json` | [LottieFiles](https://lottiefiles.com/free-animation/young-person-listening-to-some-music-mp2WZvYheM) |
 
 ## Icônes
 

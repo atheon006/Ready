@@ -1,6 +1,7 @@
 ---
-import { ui } from '@/data/i18n';
+import { bi, ui } from '@/data/i18n';
 import { profile } from '@/data/profile';
+import LofiAnimation from './LofiAnimation.astro';
 import T from './T.astro';
 ---
 
@@ -12,6 +13,13 @@ import T from './T.astro';
       <div class="mt-8 space-y-5 text-[17px] leading-relaxed text-pretty text-muted">
         {profile.about.map((p) => <p><T t={p} /></p>)}
       </div>
+      <LofiAnimation
+        name="musique"
+        ratio="1 / 1"
+        surface="#f3eee6"
+        label={bi('Illustration animée : un jeune homme écoute de la musique au casque devant son ordinateur', 'Animated illustration: a young man listens to music on headphones in front of his laptop')}
+        class="mt-12 w-full max-w-[16rem]"
+      />
     </div>
 
     <div class="lg:col-span-5 lg:col-start-8" data-reveal style="--reveal-delay: 120ms">
