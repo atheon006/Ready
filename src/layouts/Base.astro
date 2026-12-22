@@ -152,6 +152,21 @@ const structured = home
       onScroll();
       window.addEventListener('scroll', onScroll, { passive: true });
 
+      // Halo des cartes : suit la souris (inutile au doigt)
+      if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
+        document.querySelectorAll<HTMLElement>('.spot').forEach((card) =>
+          card.addEventListener(
+            'pointermove',
+            (e) => {
+              const r = card.getBoundingClientRect();
+              card.style.setProperty('--mx', `${e.clientX - r.left}px`);
+              card.style.setProperty('--my', `${e.clientY - r.top}px`);
+            },
+            { passive: true },
+          ),
+        );
+      }
+
       // Menu mobile : se ferme après un choix
       document.querySelectorAll('[data-menu] a').forEach((a) =>
         a.addEventListener('click', () => a.closest('details')?.removeAttribute('open')),

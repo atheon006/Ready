@@ -16,7 +16,7 @@ import T from './T.astro';
   <div class:list={['mt-14 grid gap-5 md:grid-cols-2', openSource.length % 3 === 0 && 'lg:grid-cols-3']}>
     {
       openSource.map((o) => (
-        <article class="flex flex-col overflow-hidden rounded-[22px] border border-line bg-elev" data-reveal>
+        <article class="spot flex flex-col overflow-hidden rounded-[22px] border border-line bg-elev" data-reveal>
           <div class="overflow-hidden border-b border-line">
             <Image
               src={o.image}
