@@ -146,8 +146,8 @@ export const projects: Project[] = [
         'Each role opens on its own overview, and every student has a complete file: attendance across the year, grades by term, payments with direct collection, conduct and parent requests. Report cards follow the official DR Congo template and are shown in full, for the school and for parents.',
       ),
       bi(
-        'Pour la direction, l’espace école existe aussi en application Windows construite avec Tauri. Elle fonctionne sans réseau : chaque saisie est gardée sur l’ordinateur, l’écran indique qu’elle partira au retour de la connexion, et l’envoi se fait tout seul. Elle arrive bientôt sur le Microsoft Store.',
-        'For management, the school workspace also ships as a Windows app built with Tauri. It works without a network: every entry is kept on the computer, the screen says it will be sent once the connection is back, and syncing happens on its own. It is coming soon to the Microsoft Store.',
+        'Pour la direction, l’espace école existe aussi en application Windows construite avec Tauri. Elle fonctionne sans réseau : chaque saisie est gardée sur l’ordinateur, l’écran indique qu’elle partira au retour de la connexion, et l’envoi se fait tout seul. Elle est disponible sur le Microsoft Store depuis décembre 2026.',
+        'For management, the school workspace also ships as a Windows app built with Tauri. It works without a network: every entry is kept on the computer, the screen says it will be sent once the connection is back, and syncing happens on its own. It has been available on the Microsoft Store since December 2026.',
       ),
       bi(
         'Les droits d’accès sont vérifiés par le serveur grâce à des règles Firestore couvertes par des tests automatiques ; l’APK Android est signé et construit par GitHub Actions.',
@@ -172,6 +172,7 @@ export const projects: Project[] = [
     links: [
       { label: bi('Espace parent', 'Parent app'), url: 'https://parentecole.web.app' },
       { label: bi('Espace école', 'School site'), url: 'https://parentecole-app.web.app' },
+      { label: bi('App Windows (Microsoft Store)', 'Windows app (Microsoft Store)'), url: 'https://apps.microsoft.com/detail/9n2v5r03x9jb' },
     ],
     source: null,
     cover: parentCover,
